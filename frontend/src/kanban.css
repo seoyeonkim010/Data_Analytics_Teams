@@ -1,0 +1,43 @@
+.investigation-work-stack{display:flex;flex-direction:column;gap:20px;min-width:0}.investigation-work-stack>section{width:100%;min-width:0}
+.investigation-work-stack>.activity-panel{padding:0;min-width:0}
+.activity-panel>summary.activity-title{padding:19px;cursor:pointer;list-style:none}
+.activity-panel>summary::-webkit-details-marker{display:none}
+.activity-panel>summary:hover{background:#f8faf4}
+.activity-panel .activity-chevron{margin-left:10px;transform:rotate(-90deg);transition:transform .18s}
+.activity-panel[open] .activity-chevron{transform:rotate(0)}
+.activity-panel>.activity-subtitle{margin:0 19px}
+.activity-panel>.activity-list{margin:17px 19px 0}
+.kanban-panel{background:#fffefb;padding:22px;min-width:0}
+.kanban-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.kanban-heading .eyebrow{display:flex;align-items:center;gap:7px;color:#839676}
+.kanban-heading h2{font:600 20px/1.4 Manrope,sans-serif;color:#526f49;letter-spacing:-.5px;margin:7px 0}
+.kanban-heading p{font-size:11px;line-height:1.8;color:#7c8981;max-width:540px}
+.kanban-filter{display:flex;align-items:center;gap:8px;font-size:10px;color:#76866b;flex-shrink:0}
+.kanban-filter select{max-width:160px;border:1px solid var(--border);border-radius:7px;background:#fff;padding:7px 9px;color:#526f49;text-transform:capitalize}
+.kanban-summary{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#7c8981;margin:20px 0 12px;line-height:1.6}
+.kanban-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.kanban-column{background:#f4f5f0;border:1px solid #e7eae0;border-radius:9px;min-width:0}
+.kanban-column h3{display:flex;align-items:center;gap:7px;padding:13px 11px;font-size:11px;font-weight:550;color:#65735c}
+.kanban-column h3>span{margin-left:auto;display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:6px;background:#e6e9df;font-size:10px;font-variant-numeric:tabular-nums}
+.kanban-running{background:#f3f0f8;border-color:#e9e2f0}.kanban-running h3{color:#78658f}.kanban-running h3>span{background:#e8e0f1}
+.kanban-completed{background:#eef5ed;border-color:#deeadb}.kanban-completed h3{color:#507d55}.kanban-completed h3>span{background:#dcebd9}
+.kanban-attention{background:#fcf5ec;border-color:#f0e3d2}.kanban-attention h3{color:#a17543}.kanban-attention h3>span{background:#f2e5d3}
+.kanban-cards{padding:0 8px 8px;display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto}
+.kanban-card{display:block;width:100%;text-align:left;padding:12px;background:#fffefb;border:1px solid #e2e7dc;border-radius:7px;box-shadow:0 2px 3px #2d432106;overflow-wrap:anywhere}
+.kanban-card:hover{background:#fafbf6;border-color:#b5c7aa}
+.kanban-card-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;font-size:9px;color:#758469;text-transform:capitalize}
+.kanban-card-meta>span{padding:3px 5px;background:#f0f3e9;border-radius:4px}.kanban-card-meta small{font-size:9px}
+.kanban-card strong{display:block;font-size:12px;font-weight:500;line-height:1.7;color:#40543b;margin:10px 0 16px}
+.kanban-card-footer{display:flex;justify-content:space-between;gap:7px;font-size:9px;color:#718369}
+.kanban-card-footer>span:first-child{text-transform:capitalize}
+.task-dialog{padding:0;border:1px solid var(--border);border-radius:14px;width:min(760px,calc(100vw - 32px));max-height:85vh;max-height:85dvh;color:#40543b;background:#fffefb;box-shadow:0 24px 80px #1b332c40;overflow:auto}
+.task-dialog::backdrop{background:#1b332c80;backdrop-filter:blur(5px)}
+.task-dialog-content{display:flex;flex-direction:column;min-width:0}
+.task-dialog-content>header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px;border-bottom:1px solid var(--border)}
+.task-dialog-content>header>div{min-width:0}.task-dialog-content>header>button{flex-shrink:0;padding:5px;border-radius:5px}.task-dialog-content>header>button:hover{background:#edf2e8}
+.task-dialog h2{font:600 21px/1.5 Manrope,sans-serif;margin:8px 0;overflow-wrap:anywhere}.task-dialog header p{font-size:11px;color:#7c8981;text-transform:capitalize}
+.task-dialog-body{padding:8px 24px 24px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}.task-dialog-body h3{font-size:12px;font-weight:600;margin:18px 0 8px}.task-dialog-body pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5ed;border:1px solid var(--border);border-radius:8px;padding:16px;margin:0}
+.task-dialog-error{color:#a34b38}.task-dialog-content>footer{padding:16px 24px;border-top:1px solid var(--border);font-size:10px;color:#7c8981;overflow-wrap:anywhere}
+.kanban-empty{min-height:105px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font-size:11px;line-height:1.7;color:#82907a}
+@media(max-width:1200px){.kanban-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.kanban-panel{padding:16px}.kanban-heading{flex-wrap:wrap;gap:12px}.kanban-heading h2{font-size:18px}.kanban-heading .eyebrow{font-size:7px}.kanban-heading p{font-size:10px}.kanban-summary{flex-wrap:wrap;margin-top:14px;font-size:9px}.kanban-columns{grid-template-columns:1fr}.kanban-cards{max-height:400px}}

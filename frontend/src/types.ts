@@ -1,0 +1,9 @@
+export type Mode = 'live' | 'demo'
+export interface Config {api_key_configured:boolean;main_model:string;analyst_model:string;skills:{id:string;description:string}[];data_root:string;sandbox:string}
+export interface Activity {id:number;agent:string;kind:string;message:string;created_at:string;data:Record<string,unknown>}
+export interface Task {id:string;task_key:string;kind:string;title:string;agent:string;status:string;attempts:number;payload:Record<string,unknown>;result:Record<string,unknown>|null;error:string|null}
+export interface Investigation {id:string;request:{goal:string;objective:string;data_folder:string;analyst_count:number;skills:string[];mode:Mode};status:string;phase:string;created_at:string;updated_at:string;error:string|null;tasks?:Task[];events?:Activity[];report_ready?:boolean;usage?:RunUsage;inventory?:{path:string;bytes:number;sha256:string}[]}
+export interface UsageTotals {known_cost_usd:number;model_calls:number;reported_calls:number;in_progress_calls:number;unavailable_calls:number;unpriced_calls:number;input_tokens:number;uncached_input_tokens:number;cached_tokens:number;cache_write_tokens:number;output_tokens:number;reasoning_tokens:number}
+export interface TaskUsage extends UsageTotals {task_id:string|null;title:string;phase:string;status:string|null;attempts:number[];models:string[]}
+export interface AgentUsage extends UsageTotals {agent:string;models:string[];tasks:TaskUsage[]}
+export interface RunUsage extends UsageTotals {coverage:'demo'|'untracked'|'partial'|'recorded';historical_usage_missing:boolean;currency:string;pricing:{version:string;verified_at:string;source:string;basis:string};rate_snapshots:{model:string;context:string;input_per_million:string;cached_per_million:string;cache_write_per_million:string;output_per_million:string;verified_at:string}[];by_agent:AgentUsage[];by_phase:(UsageTotals&{phase:string})[];updated_at:string|null;notes:string[]}
